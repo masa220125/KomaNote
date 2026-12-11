@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "komanote-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "00000002-00000000-0000513e-6a3a9444436ea399cbab9df745c83764"
     }
   ],
   "vars": {
