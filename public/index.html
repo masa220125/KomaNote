@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>コマノート｜小規模教室のレッスン・集金・保護者連絡帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE4;
+      --ink-main: #222523;
+      --ink-sub: #5D645F;
+      --ink-muted: #8A918C;
+      --brand-green: #1F4E3D;
+      --brand-green-light: #E8F1ED;
+      --brand-green-hover: #173C2F;
+      --accent-terra: #C45B3B;
+      --accent-terra-light: #FBECE7;
+      --accent-ochre: #B8862D;
+      --accent-ochre-light: #FAF2E1;
+      --accent-indigo: #36567A;
+      --accent-indigo-light: #EAF0F7;
+      --border-line: #DFDAD0;
+      --shadow-soft: 0 4px 18px rgba(34, 37, 35, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 7px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Shippori Mincho", "Noto Sans JP", serif;
+      letter-spacing: 0.02em;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      transition: all 0.16s ease;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      background: #FFFDF9;
+      color: var(--ink-main);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-green);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(31, 78, 61, 0.12);
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 248px;
+      background: #1B3B30;
+      color: #F4F2EC;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand-box {
+      padding: 0 8px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #E8F1ED;
+      color: #1B3B30;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: #B7C7C0;
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #DCE5E1;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.active {
+      background: #F7F5F0;
+      color: #1B3B30;
+      font-weight: 700;
+    }
+
+    .nav-badge {
+      background: var(--accent-terra);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    .plan-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 12.5px;
+    }
+
+    .plan-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-tag.free { background: #FAF2E1; color: #8A6118; }
+    .plan-tag.pro { background: #D7EFE5; color: #154433; }
+
+    .main-area {
+      flex: 1;
+      padding: 26px 32px 60px;
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-size: 24px;
+      color: var(--ink-main);
+    }
+
+    .page-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--brand-green);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: var(--brand-green-hover); }
+
+    .btn-terra {
+      background: var(--accent-terra);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      font-weight: 700;
+    }
+    .btn-terra:hover { opacity: 0.92; }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink-main);
+      border: 1px solid var(--border-line);
+      padding: 8px 14px;
+      font-weight: 500;
+    }
+    .btn-outline:hover { background: var(--bg-subtle); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    /* Cards & Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--brand-green-light); color: var(--brand-green); }
+    .badge-terra { background: var(--accent-terra-light); color: var(--accent-terra); }
+    .badge-ochre { background: var(--accent-ochre-light); color: #8D6218; }
+    .badge-indigo { background: var(--accent-indigo-light); color: var(--accent-indigo); }
+    .badge-gray { background: var(--bg-subtle); color: var(--ink-sub); }
+
+    /* Calendar */
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--border-line);
+      border-left: 1px solid var(--border-line);
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .cal-dow {
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border-right: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .cal-cell {
+      min-height: 116px;
+      padding: 6px;
+      border-right: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: background 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cal-cell:hover { background: #FAF8F3; }
+    .cal-cell.other-month { background: #F9F8F5; color: var(--ink-muted); }
+    .cal-cell.selected { background: #F0F7F4; box-shadow: inset 0 0 0 2px var(--brand-green); }
+    .cal-cell.is-closed { background: #FDF3F1; }
+
+    .cal-day-num {
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .today-pill {
+      background: var(--brand-green);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .cal-chip {
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+    .chip-lesson { background: var(--brand-green-light); color: var(--brand-green); }
+    .chip-makeup { background: var(--accent-indigo-light); color: var(--accent-indigo); }
+    .chip-trial { background: var(--accent-ochre-light); color: #8A6118; }
+    .chip-collect { background: var(--accent-terra-light); color: var(--accent-terra); font-weight: 700; }
+    .chip-bag { background: #F4EFE6; color: #6E5630; border: 1px dashed #C7B28E; }
+    .chip-closed { background: #FADBD4; color: #9E381B; font-weight: 700; }
+
+    /* Tables & Lists */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--bg-subtle);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 12px;
+      color: var(--ink-sub);
+      font-weight: 700;
+      background: #FAF9F6;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .form-full { grid-column: 1 / -1; }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 4px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 28, 26, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    /* Guardian Portal Mobile View */
+    .portal-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    .portal-header {
+      background: #1B3B30;
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stamp-circle {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #FAF9F5;
+    }
+    .stamp-circle.filled {
+      background: var(--accent-terra-light);
+      border: 2px solid var(--accent-terra);
+      color: var(--accent-terra);
+    }
+
+    /* Print Slip */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 14px;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .nav-btn { white-space: nowrap; }
+      .plan-box { display: none; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .main-area { padding: 18px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+<div id="modalRoot" class="modal-backdrop"></div>
+<div id="printArea" style="display:none;"></div>
+
+<script>
+/**
+ * コマノート（KomaNote）完全版アプリケーション
+ * - 先生用管理画面（統合カレンダー・集金日トラッカー・出欠/入退室/振替チケット・指導連絡帳・体験管理・定型文・PRO解除）
+ * - 保護者専用スマホポータル（?portal=TOKEN で自動起動 / 先生画面からも即時プレビュー可能）
+ */
+
+const STORAGE_KEY = "komanote_state_v1";
+
+function todayStr(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function ymStr(dateStr) {
+  return dateStr.slice(0, 7);
+}
+
+function formatYen(n) {
+  return "¥" + Number(n || 0).toLocaleString("ja-JP");
+}
+
+function createInitialSampleState() {
+  const t0 = todayStr(0);
+  const t2 = todayStr(2);
+  const t5 = todayStr(5);
+  const t7 = todayStr(7);
+  const tm2 = todayStr(-2);
+  const currentMonth = ymStr(t0);
+
+  return {
+    classroomId: "room_" + Math.random().toString(36).slice(2, 10),
+    adminKey: "adm_" + Math.random().toString(36).slice(2, 12),
+    isPro: false,
+    licenseKey: "",
+    activeTab: "calendar",
+    selectedDate: t0,
+    calMonth: currentMonth,
+    profile: {
+      classroomName: "ひだまり音楽・英語教室",
+      teacherName: "佐藤 美咲",
+      phone: "090-1234-5678",
+      address: "東京都世田谷区〇〇 2-14-8",
+      invoiceNo: "",
+      bankInfo: "みずほ銀行 〇〇支店 普通 1234567 サトウ ミサキ",
+      cancelHours: 3,
+      ticketValidDays: 60,
+      monthlyTicketLimit: 2,
+      annualTargetLessons: 42
+    },
+    students: [
+      {
+        id: "st_1",
+        name: "高橋 陽向",
+        kana: "タカハシ ヒナタ",
+        grade: "小学3年生",
+        course: "ピアノ個人45分コース",
+        monthlyFee: 8800,
+        collectionDay: Number(t0.slice(8, 10)),
+        bagDistributeDay: 25,
+        paymentMethod: "月謝袋（現金）",
+        guardianName: "高橋 恵子",
+        familyGroup: "fam_takahashi",
+        siblingDiscount: 0,
+        portalToken: "takahashi_demo_01",
+        portalPin: "2468",
+        stampCount: 8,
+        annualAttended: 29,
+        status: "在籍中",
+        privateMemo: "リズム感は抜群。発表会は『星に願いを』を予定。左手首の力みに注意。",
+        tickets: [
+          { id: "tk_1", issuedDate: tm2, expiresAt: todayStr(58), reason: "学校行事のため事前欠席", used: false }
+        ]
+      },
+      {
+        id: "st_2",
+        name: "高橋 結衣",
+        kana: "タカハシ ユイ",
+        grade: "年長",
+        course: "こども英会話30分コース",
+        monthlyFee: 6600,
+        collectionDay: Number(t0.slice(8, 10)),
+        bagDistributeDay: 25,
+        paymentMethod: "月謝袋（現金）",
+        guardianName: "高橋 恵子",
+        familyGroup: "fam_takahashi",
+        siblingDiscount: 500,
+        portalToken: "takahashi_demo_01",
+        portalPin: "2468",
+        stampCount: 6,
+        annualAttended: 27,
+        status: "在籍中",
+        privateMemo: "陽向くんの妹。フォニックスのカード遊びが大好き。",
+        tickets: []
+      },
+      {
+        id: "st_3",
+        name: "中村 蒼空",
+        kana: "ナカムラ ソラ",
+        grade: "中学1年生",
+        course: "個別学習サポート60分",
+        monthlyFee: 12000,
+        collectionDay: Number(t2.slice(8, 10)),
+        bagDistributeDay: 27,
+        paymentMethod: "銀行振込",
+        guardianName: "中村 真由美",
+        familyGroup: "fam_nakamura",
+        siblingDiscount: 0,
+        portalToken: "nakamura_demo_03",
+        portalPin: "1357",
+        stampCount: 9,
+        annualAttended: 31,
+        status: "在籍中",
+        privateMemo: "英語の不定詞と数学の方程式を重点復習中。部活後は少し眠そうなので前半に演習。",
+        tickets: []
+      }
+    ],
+    lessons: [
+      {
+        id: "ls_1",
+        studentId: "st_1",
+        date: t0,
+        startTime: "16:00",
+        endTime: "16:45",
+        type: "regular",
+        status: "scheduled",
+        checkInTime: "",
+        checkOutTime: "",
+        memo: "第18回レッスン"
+      },
+      {
+        id: "ls_2",
+        studentId: "st_2",
+        date: t0,
+        startTime: "16:50",
+        endTime: "17:20",
+        type: "regular",
+        status: "scheduled",
+        checkInTime: "",
+        checkOutTime: "",
+        memo: "アルファベットと色の単語"
+      },
+      {
+        id: "ls_3",
+        studentId: "st_3",
+        date: t2,
+        startTime: "18:00",
+        endTime: "19:00",
+        type: "regular",
+        status: "scheduled",
+        checkInTime: "",
+        checkOutTime: "",
+        memo: "中間テスト対策ワーク"
+      },
+      {
+        id: "ls_4",
+        studentId: "st_1",
+        date: t7,
+        startTime: "16:00",
+        endTime: "16:45",
+        type: "regular",
+        status: "scheduled",
+        checkInTime: "",
+        checkOutTime: "",
+        memo: "第19回レッスン"
+      }
+    ],
+    openSlots: [
+      { id: "slot_1", date: t5, startTime: "15:30", endTime: "16:15", bookedBy: "" },
+      { id: "slot_2", date: t5, startTime: "17:30", endTime: "18:15", bookedBy: "" },
+      { id: "slot_3", date: todayStr(9), startTime: "16:00", endTime: "16:45", bookedBy: "" }
+    ],
+    closedDays: [
+      { date: todayStr(14), reason: "教室メンテナンス・教材準備休講" }
+    ],
+    billings: [
+      {
+        id: "bl_1",
+        month: currentMonth,
+        studentId: "st_1",
+        dueDate: t0,
+        baseAmount: 8800,
+        extraLabel: "ワークブック代",
+        extraAmount: 1320,
+        discountAmount: 0,
+        bagStatus: "distributed",
+        payStatus: "unpaid",
+        paidDate: "",
+        method: "月謝袋（現金）"
+      },
+      {
+        id: "bl_2",
+        month: currentMonth,
+        studentId: "st_2",
+        dueDate: t0,
+        baseAmount: 6600,
+        extraLabel: "",
+        extraAmount: 0,
+        discountAmount: 500,
+        bagStatus: "distributed",
+        payStatus: "unpaid",
+        paidDate: "",
+        method: "月謝袋（現金）"
+      },
+      {
+        id: "bl_3",
+        month: currentMonth,
+        studentId: "st_3",
+        dueDate: t2,
+        baseAmount: 12000,
+        extraLabel: "模試受験料",
+        extraAmount: 2200,
+        discountAmount: 0,
+        bagStatus: "not_needed",
+        payStatus: "paid",
+        paidDate: tm2,
+        method: "銀行振込"
+      }
+    ],
+    notes: [
+      {
+        id: "nt_1",
+        date: tm2,
+        studentId: "st_1",
+        doneText: "両手でのメロディと伴奏のバランスがとても良くなりました！テンポも安定しています。",
+        homeworkText: "テキストp.24の8小節を毎日2回ずつゆっくり練習してきましょう。",
+        resourceUrl: "",
+        shareWithGuardian: true
+      },
+      {
+        id: "nt_2",
+        date: tm2,
+        studentId: "st_3",
+        doneText: "不定詞の3用法の区別がスムーズにできるようになりました。",
+        homeworkText: "プリント裏面の大問1〜3を次回までに解いてきてください。",
+        resourceUrl: "",
+        shareWithGuardian: true
+      }
+    ],
+    announcements: [
+      {
+        id: "an_1",
+        date: todayStr(-3),
+        title: "今月の月謝袋配布と集金日のお知らせ",
+        body: "今月分の月謝袋をお渡ししております。各自の集金日までに教室へお持ちいただくか、お振込みをお願いいたします。"
+      }
+    ],
+    guardianRequests: [
+      {
+        id: "req_demo_1",
+        studentId: "st_1",
+        studentName: "高橋 陽向",
+        lessonId: "ls_4",
+        lessonDate: `${t7} 16:00`,
+        type: "absence_and_makeup",
+        preferredSlotId: "slot_1",
+        preferredSlotLabel: `${t5} 15:30〜16:15`,
+        reason: "小学校の個人面談と重なってしまったため、振替を希望いたします。",
+        status: "pending",
+        createdAt: new Date().toISOString()
+      }
+    ],
+    leads: [
+      {
+        id: "ld_1",
+        childName: "小林 凛",
+        grade: "小学2年生",
+        course: "ピアノ個人45分コース",
+        guardianName: "小林 彩香",
+        contact: "080-9876-5432",
+        trialDate: t5,
+        trialTime: "16:30",
+        status: "体験予約済",
+        memo: "初心者。水曜または金曜の16時台を希望。"
+      }
+    ]
+  };
+}
+
+let state = loadState();
+let syncTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  const init = createInitialSampleState();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+  return init;
+}
+
+function saveState(skipCloud = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (!skipCloud) {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => syncWithCloud(), 600);
+  }
+}
+
+async function syncWithCloud() {
+  try {
+    const res = await fetch("/api/classroom/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        classroomId: state.classroomId,
+        adminKey: state.adminKey,
+        state
+      })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.state) {
+        state = data.state;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        render();
+      }
+    }
+  } catch (_) {}
+}
+
+function billingTotal(b) {
+  return Number(b.baseAmount || 0) + Number(b.extraAmount || 0) - Number(b.discountAmount || 0);
+}
+
+function getStudent(id) {
+  return state.students.find(s => s.id === id);
+}
+
+/* ==================== URL Portal Check ==================== */
+const urlParams = new URLSearchParams(window.location.search);
+const portalTokenParam = urlParams.get("portal");
+
+if (portalTokenParam) {
+  renderGuardianPortalStandalone(portalTokenParam);
+} else {
+  render();
+  syncWithCloud();
+}
+
+/* ==================== Teacher App Renderer ==================== */
+function render() {
+  const root = document.getElementById("root");
+  const pendingReqs = (state.guardianRequests || []).filter(r => r.status === "pending");
+  const today = todayStr(0);
+  const todayLessons = state.lessons.filter(l => l.date === today);
+  const todayCollections = state.billings.filter(b => b.dueDate === today && b.payStatus !== "paid");
+  const unpaidCount = state.billings.filter(b => b.payStatus !== "paid").length;
+
+  root.innerHTML = `
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-box">
+            <div class="brand-title">
+              <span class="brand-mark">コ</span>
+              <span>コマノート</span>
+            </div>
+            <div class="brand-sub">${escapeHtml(state.profile.classroomName)}</div>
+          </div>
+
+          <nav class="nav-list">
+            <button class="nav-btn ${state.activeTab === 'calendar' ? 'active' : ''}" onclick="setTab('calendar')">
+              <span>📅 カレンダー・今日の進行</span>
+              ${pendingReqs.length ? `<span class="nav-badge">${pendingReqs.length}</span>` : ''}
+            </button>
+            <button class="nav-btn ${state.activeTab === 'billing' ? 'active' : ''}" onclick="setTab('billing')">
+              <span>💴 月謝・集金・領収書</span>
+              ${unpaidCount ? `<span class="nav-badge">${unpaidCount}</span>` : ''}
+            </button>
+            <button class="nav-btn ${state.activeTab === 'students' ? 'active' : ''}" onclick="setTab('students')">
+              <span>👤 生徒カルテ・保護者共有</span>
+            </button>
+            <button class="nav-btn ${state.activeTab === 'notes' ? 'active' : ''}" onclick="setTab('notes')">
+              <span>📖 指導連絡帳・お知らせ</span>
+            </button>
+            <button class="nav-btn ${state.activeTab === 'settings' ? 'active' : ''}" onclick="setTab('settings')">
+              <span>⚙️ 教室ルール・体験・設定</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="plan-box">
+          ${state.isPro
+            ? `<span class="plan-tag pro">PRO 買い切り版（永久有効）</span>
+               <div style="color:#DCE5E1;font-size:12px;">生徒数無制限・正式PDF出力・全データバックアップが開放されています。</div>`
+            : `<span class="plan-tag free">無料おためし版（生徒 ${state.students.length}/3名）</span>
+               <div style="color:#DCE5E1;font-size:12px;margin-bottom:8px;">3名まで保護者共有を含め全機能をお試しいただけます。</div>
+               <button class="btn-terra btn-sm" style="width:100%;" onclick="openProModal()">買い切りPRO版を解除</button>`
+          }
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <div class="topbar">
+          <div>
+            <h1 class="page-heading">${getTabTitle(state.activeTab)}</h1>
+            <p class="page-desc">${getTabDesc(state.activeTab)}</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn-outline" onclick="openAddLessonModal()">＋ レッスン追加</button>
+            <button class="btn-outline" onclick="openAddStudentModal()">＋ 生徒登録</button>
+            <button class="btn-primary" onclick="openPortalPreviewModal()">📱 保護者画面プレビュー</button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-card">
+            <div class="stat-label"><span>本日のレッスン</span><span class="badge badge-green">${today}</span></div>
+            <div class="stat-value">${todayLessons.length} <span style="font-size:14px;font-weight:500;">コマ</span></div>
+            <div class="stat-sub">出席済 ${todayLessons.filter(l => l.status === 'attended').length} / 予定 ${todayLessons.length}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>本日の集金予定</span><span class="badge badge-terra">集金日</span></div>
+            <div class="stat-value">${todayCollections.length} <span style="font-size:14px;font-weight:500;">件</span></div>
+            <div class="stat-sub">合計 ${formatYen(todayCollections.reduce((a, b) => a + billingTotal(b), 0))}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>保護者からの連絡</span><span class="badge ${pendingReqs.length ? 'badge-terra' : 'badge-gray'}">未承認</span></div>
+            <div class="stat-value">${pendingReqs.length} <span style="font-size:14px;font-weight:500;">件</span></div>
+            <div class="stat-sub">欠席・振替リクエスト</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>今月の月謝回収</span><span class="badge badge-indigo">${state.calMonth}</span></div>
+            <div class="stat-value">${formatYen(state.billings.filter(b => b.month === state.calMonth && b.payStatus === 'paid').reduce((a, b) => a + billingTotal(b), 0))}</div>
+            <div class="stat-sub">未回収 ${state.billings.filter(b => b.month === state.calMonth && b.payStatus !== 'paid').length}件</div>
+          </div>
+        </div>
+
+        ${renderTabBody()}
+      </main>
+    </div>
+  `;
+}
+
+function getTabTitle(tab) {
+  return {
+    calendar: "統合カレンダー＆今日の進行ボード",
+    billing: "月謝・集金日・月謝袋トラッカー",
+    students: "生徒カルテ・振替チケット・保護者共有",
+    notes: "指導連絡帳＆保護者一斉お知らせ",
+    settings: "教室ルール設定・体験見込み・バックアップ"
+  }[tab] || "コマノート";
+}
+
+function getTabDesc(tab) {
+  return {
+    calendar: "レッスン予定・集金日・月謝袋配布日・振替空き枠をひとつのカレンダーで管理します。",
+    billing: "月謝袋の配布から集金日アラート、臨時教材費の合算、デジタル領収スタンプとPDF出力まで完結します。",
+    students: "生徒ごとの年間受講回数・振替チケット残数・保護者専用スマホポータルURLを管理します。",
+    notes: "レッスン後の振り返りや宿題を保護者スマホへ共有し、休講・発表会のお知らせも配信できます。",
+    settings: "キャンセルポリシー・振替有効期限・体験レッスン見込み客・買い切りPROライセンスを管理します。"
+  }[tab] || "";
+}
+
+function setTab(tab) {
+  state.activeTab = tab;
+  saveState(true);
+  render();
+}
+
+function renderTabBody() {
+  if (state.activeTab === "calendar") return renderCalendarTab();
+  if (state.activeTab === "billing") return renderBillingTab();
+  if (state.activeTab === "students") return renderStudentsTab();
+  if (state.activeTab === "notes") return renderNotesTab();
+  if (state.activeTab === "settings") return renderSettingsTab();
+  return "";
+}
+
+/* ==================== Tab 1: Calendar & Today Board ==================== */
+function renderCalendarTab() {
+  const [yStr, mStr] = state.calMonth.split("-");
+  const year = Number(yStr);
+  const month = Number(mStr);
+  const firstDay = new Date(year, month - 1, 1);
+  const startDow = firstDay.getDay();
+  const startDate = new Date(year, month - 1, 1 - startDow);
+
+  const cells = [];
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(startDate);
+    d.setDate(startDate.getDate() + i);
+    const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const inMonth = d.getMonth() + 1 === month;
+    const dayLessons = state.lessons.filter(l => l.date === ds);
+    const dayCollects = state.billings.filter(b => b.dueDate === ds);
+    const dayBags = state.students.filter(s => s.status === "在籍中" && Number(s.bagDistributeDay) === d.getDate());
+    const closed = state.closedDays.find(c => c.date === ds);
+
+    cells.push(`
+      <div class="cal-cell ${inMonth ? '' : 'other-month'} ${state.selectedDate === ds ? 'selected' : ''} ${closed ? 'is-closed' : ''}"
+           onclick="selectCalDate('${ds}')">
+        <div class="cal-day-num">
+          <span>${d.getDate()}</span>
+          ${ds === todayStr(0) ? '<span class="today-pill">今日</span>' : ''}
+        </div>
+        ${closed ? `<div class="cal-chip chip-closed">休講: ${escapeHtml(closed.reason)}</div>` : ''}
+        ${dayCollects.map(b => {
+          const st = getStudent(b.studentId);
+          return `<div class="cal-chip chip-collect">💴 集金: ${escapeHtml(st?.name || '')} (${b.payStatus === 'paid' ? '済' : formatYen(billingTotal(b))})</div>`;
+        }).join("")}
+        ${dayBags.length > 0 && inMonth ? `<div class="cal-chip chip-bag">✉️ 月謝袋配布日 (${dayBags.length}名)</div>` : ''}
+        ${dayLessons.map(l => {
+          const st = getStudent(l.studentId);
+          const cls = l.type === 'makeup' ? 'chip-makeup' : (l.type === 'trial' ? 'chip-trial' : 'chip-lesson');
+          const mark = l.status === 'attended' ? '✓' : (l.status === 'absent' ? '欠' : '');
+          return `<div class="cal-chip ${cls}">${mark}${l.startTime} ${escapeHtml(st?.name || l.guestName || '生徒')}</div>`;
+        }).join("")}
+      </div>
+    `);
+  }
+
+  const selDate = state.selectedDate;
+  const selLessons = state.lessons.filter(l => l.date === selDate).sort((a, b) => a.startTime.localeCompare(b.startTime));
+  const selBillings = state.billings.filter(b => b.dueDate === selDate);
+  const pendingReqs = (state.guardianRequests || []).filter(r => r.status === "pending");
+
+  return `
+    ${pendingReqs.length ? `
+      <div class="card" style="border-left: 5px solid var(--accent-terra); background: #FFFBF9;">
+        <div class="card-header">
+          <h3 class="card-title">📩 保護者からの欠席・振替リクエスト（${pendingReqs.length}件）</h3>
+          <span class="badge badge-terra">要確認</span>
+        </div>
+        ${pendingReqs.map(r => `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bg-subtle);">
+            <div>
+              <strong>${escapeHtml(r.studentName)}</strong>
+              <span class="badge badge-ochre" style="margin-left:6px;">元予定: ${escapeHtml(r.lessonDate || '指定なし')}</span>
+              <span class="badge badge-indigo" style="margin-left:4px;">希望枠: ${escapeHtml(r.preferredSlotLabel)}</span>
+              <div style="font-size:13px;color:var(--ink-sub);margin-top:4px;">理由: ${escapeHtml(r.reason || '記載なし')}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-primary btn-sm" onclick="approveGuardianRequest('${r.id}')">承認して振替確定</button>
+              <button class="btn-outline btn-sm" onclick="rejectGuardianRequest('${r.id}')">見送り</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    ` : ''}
+
+    <div class="two-col">
+      <div class="card">
+        <div class="cal-controls">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn-outline btn-sm" onclick="shiftMonth(-1)">◀ 前月</button>
+            <strong style="font-size:17px;">${year}年 ${month}月</strong>
+            <button class="btn-outline btn-sm" onclick="shiftMonth(1)">翌月 ▶</button>
+            <button class="btn-outline btn-sm" onclick="jumpToday()">今日</button>
+          </div>
+          <div class="cal-legend">
+            <span><i class="legend-dot" style="background:var(--brand-green);"></i>通常</span>
+            <span><i class="legend-dot" style="background:var(--accent-indigo);"></i>振替</span>
+            <span><i class="legend-dot" style="background:var(--accent-terra);"></i>集金日</span>
+            <span><i class="legend-dot" style="background:#C7B28E;"></i>月謝袋配布</span>
+          </div>
+        </div>
+
+        <div class="cal-grid">
+          ${["日","月","火","水","木","金","土"].map(d => `<div class="cal-dow">${d}</div>`).join("")}
+          ${cells.join("")}
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <button class="btn-outline btn-sm" onclick="openBulkScheduleModal()">🗓 毎週の定期レッスンを一括生成</button>
+          <button class="btn-outline btn-sm" onclick="openBulkCloseModal()">☔ 選択日を一括休講＆全員に振替付与</button>
+          <button class="btn-outline btn-sm" onclick="openAddSlotModal()">＋ 振替用の空き枠を登録</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📋 ${selDate} の進行・出欠・集金</h3>
+            <button class="btn-primary btn-sm" onclick="openAddLessonModal('${selDate}')">＋ この日に追加</button>
+          </div>
+
+          ${selBillings.length ? `
+            <div style="background:var(--accent-terra-light);border-radius:var(--radius-md);padding:12px;margin-bottom:14px;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--accent-terra);margin-bottom:6px;">💴 この日が集金日の生徒</div>
+              ${selBillings.map(b => {
+                const st = getStudent(b.studentId);
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid rgba(196,91,59,0.18);">
+                    <div>
+                      <strong>${escapeHtml(st?.name || '')}</strong>
+                      <span style="font-size:13px;margin-left:6px;">${formatYen(billingTotal(b))}（${escapeHtml(b.method)}）</span>
+                    </div>
+                    ${b.payStatus === 'paid'
+                      ? `<span class="badge badge-green">領収済 ✓</span>`
+                      : `<button class="btn-terra btn-sm" onclick="markBillingPaid('${b.id}')">集金完了にする</button>`
+                    }
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ''}
+
+          ${selLessons.length === 0
+            ? `<p style="color:var(--ink-muted);font-size:13.5px;">この日のレッスン予定はまだありません。</p>`
+            : selLessons.map(l => {
+              const st = getStudent(l.studentId);
+              const name = st ? st.name : (l.guestName || "体験生徒");
+              return `
+                <div style="border:1px solid var(--border-line);border-radius:var(--radius-md);padding:12px;margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <div>
+                      <span class="badge ${l.type === 'makeup' ? 'badge-indigo' : 'badge-green'}">${l.startTime}〜${l.endTime}</span>
+                      <strong style="margin-left:6px;font-size:15px;">${escapeHtml(name)}</strong>
+                    </div>
+                    <span class="badge ${l.status === 'attended' ? 'badge-green' : (l.status === 'absent' ? 'badge-terra' : 'badge-gray')}">
+                      ${l.status === 'attended' ? '出席済' : (l.status === 'absent' ? '欠席' : '予定')}
+                    </span>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--ink-sub);margin-bottom:8px;">
+                    ${escapeHtml(st?.course || '体験レッスン')} ／ ${escapeHtml(l.memo || '')}
+                    ${l.checkInTime ? `<br>🕒 入室 ${l.checkInTime} ${l.checkOutTime ? `→ 退室 ${l.checkOutTime}` : ''}` : ''}
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button class="btn-primary btn-sm" onclick="markAttendance('${l.id}', 'attended')">✓ 出席（スタンプ付与）</button>
+                    <button class="btn-outline btn-sm" onclick="markAttendance('${l.id}', 'absent')">欠席（振替チケット発行）</button>
+                    <button class="btn-outline btn-sm" onclick="recordCheckInOut('${l.id}')">🕒 入退室打刻</button>
+                    ${st ? `<button class="btn-outline btn-sm" onclick="openAddNoteModal('${st.id}')">✏️ 連絡帳を書く</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          }
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🗓 保護者に公開中の振替空き枠</h3>
+            <button class="btn-outline btn-sm" onclick="openAddSlotModal()">＋ 空き枠追加</button>
+          </div>
+          ${state.openSlots.filter(s => !s.bookedBy).map(s => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bg-subtle);font-size:13px;">
+              <span><strong>${s.date}</strong> ${s.startTime}〜${s.endTime}</span>
+              <button class="btn-outline btn-sm" onclick="removeOpenSlot('${s.id}')">削除</button>
+            </div>
+          `).join("") || `<p style="font-size:13px;color:var(--ink-muted);">公開中の空き枠はありません。</p>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== Tab 2: Billing & Collection ==================== */
+function renderBillingTab() {
+  const month = state.calMonth;
+  const rows = state.billings.filter(b => b.month === month);
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h3 class="card-title">${month} の月謝・集金一覧</h3>
+          <button class="btn-outline btn-sm" onclick="generateMonthlyBillings()">🔄 在籍生徒の今月分を一括生成</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline btn-sm" onclick="exportTaxCsv()">📊 確定申告用CSV出力</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>生徒名</th>
+              <th>集金予定日</th>
+              <th>基本月謝</th>
+              <th>臨時追加（教材・発表会等）</th>
+              <th>兄弟割引</th>
+              <th>請求合計</th>
+              <th>月謝袋状態</th>
+              <th>入金ステータス</th>
+              <th>操作・書類</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(b => {
+              const st = getStudent(b.studentId);
+              return `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(st?.name || '')}</strong>
+                    <div style="font-size:11.5px;color:var(--ink-sub);">${escapeHtml(b.method)}</div>
+                  </td>
+                  <td><span class="badge badge-terra">${b.dueDate}</span></td>
+                  <td>${formatYen(b.baseAmount)}</td>
+                  <td>
+                    ${b.extraAmount > 0
+                      ? `<span class="badge badge-ochre">+${formatYen(b.extraAmount)}（${escapeHtml(b.extraLabel)}）</span>`
+                      : `<span style="color:var(--ink-muted);">なし</span>`}
+                    <button class="btn-outline btn-sm" style="margin-left:4px;" onclick="openExtraFeeModal('${b.id}')">＋追加</button>
+                  </td>
+                  <td>${b.discountAmount > 0 ? `-${formatYen(b.discountAmount)}` : '-'}</td>
+                  <td><strong style="font-size:15px;">${formatYen(billingTotal(b))}</strong></td>
+                  <td>
+                    <select style="padding:5px 8px;font-size:12px;" onchange="updateBagStatus('${b.id}', this.value)">
+                      <option value="pending" ${b.bagStatus === 'pending' ? 'selected' : ''}>未配布</option>
+                      <option value="distributed" ${b.bagStatus === 'distributed' ? 'selected' : ''}>月謝袋配布済</option>
+                      <option value="not_needed" ${b.bagStatus === 'not_needed' ? 'selected' : ''}>振込/不要</option>
+                    </select>
+                  </td>
+                  <td>
+                    ${b.payStatus === 'paid'
+                      ? `<span class="badge badge-green">受領済（${b.paidDate}）</span>`
+                      : `<span class="badge badge-terra">未入金</span>`}
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                      ${b.payStatus !== 'paid'
+                        ? `<button class="btn-primary btn-sm" onclick="markBillingPaid('${b.id}')">受領済にする</button>`
+                        : `<button class="btn-outline btn-sm" onclick="markBillingUnpaid('${b.id}')">未入金に戻す</button>`}
+                      <button class="btn-outline btn-sm" onclick="printReceipt('${b.id}')">🖨 明細・領収書</button>
+                      <button class="btn-outline btn-sm" onclick="copyLineReminder('${b.id}')">💬 案内文コピー</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== Tab 3: Students & Guardian Sharing ==================== */
+function renderStudentsTab() {
+  return `
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">在籍生徒一覧（${state.students.length}名）</h3>
+        <button class="btn-primary btn-sm" onclick="openAddStudentModal()">＋ 新しい生徒を登録</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>生徒・コース</th>
+              <th>集金日・月謝</th>
+              <th>年間回数消化</th>
+              <th>振替チケット残</th>
+              <th>保護者専用スマホポータル</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.students.map(s => {
+              const validTickets = (s.tickets || []).filter(t => !t.used);
+              const portalUrl = `${window.location.origin}/?portal=${s.portalToken}`;
+              return `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(s.name)}</strong> <span style="font-size:12px;color:var(--ink-sub);">（${escapeHtml(s.grade)}）</span>
+                    <div style="font-size:12.5px;color:var(--brand-green);">${escapeHtml(s.course)}</div>
+                    <div style="font-size:11.5px;color:var(--ink-muted);">保護者: ${escapeHtml(s.guardianName)} ／ 家族ID: ${escapeHtml(s.familyGroup || '-')}</div>
+                  </td>
+                  <td>
+                    <div>毎月 <strong>${s.collectionDay}日</strong> 集金</div>
+                    <div style="font-size:12.5px;">${formatYen(s.monthlyFee)}（${escapeHtml(s.paymentMethod)}）</div>
+                  </td>
+                  <td>
+                    <strong>${s.annualAttended || 0}</strong> / ${state.profile.annualTargetLessons} 回
+                    <div style="font-size:11.5px;color:var(--ink-sub);">スタンプ ${s.stampCount || 0}個</div>
+                  </td>
+                  <td>
+                    <span class="badge ${validTickets.length ? 'badge-indigo' : 'badge-gray'}">残り ${validTickets.length}枚</span>
+                    <button class="btn-outline btn-sm" style="margin-left:4px;" onclick="issueTicketManual('${s.id}')">＋付与</button>
+                  </td>
+                  <td>
+                    <div style="font-size:12px;">PIN: <strong>${escapeHtml(s.portalPin)}</strong></div>
+                    <div style="display:flex;gap:5px;margin-top:4px;">
+                      <button class="btn-outline btn-sm" onclick="copyText('${portalUrl}', '保護者専用URLをコピーしました！PIN（${s.portalPin}）とあわせてLINE等でお送りください。')">🔗 URLコピー</button>
+                      <button class="btn-primary btn-sm" onclick="openPortalPreviewModal('${s.portalToken}')">📱 画面を見る</button>
+                    </div>
+                  </td>
+                  <td>
+                    <button class="btn-outline btn-sm" onclick="openAddNoteModal('${s.id}')">✏️ 指導メモ</button>
+                    <button class="btn-outline btn-sm" onclick="openEditStudentModal('${s.id}')">編集</button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== Tab 4: Lesson Notes & Announcements ==================== */
+function renderNotesTab() {
+  return `
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📖 レッスン指導連絡帳（保護者スマホへ共有）</h3>
+          <button class="btn-primary btn-sm" onclick="openAddNoteModal()">＋ 新しい連絡帳を書く</button>
+        </div>
+        ${state.notes.map(n => {
+          const st = getStudent(n.studentId);
+          return `
+            <div style="border:1px solid var(--border-line);border-radius:var(--radius-md);padding:14px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div>
+                  <strong>${escapeHtml(st?.name || '')}</strong>
+                  <span style="font-size:12px;color:var(--ink-sub);margin-left:6px;">${n.date}</span>
+                </div>
+                <span class="badge ${n.shareWithGuardian ? 'badge-green' : 'badge-gray'}">
+                  ${n.shareWithGuardian ? '保護者ポータル公開中' : '先生のみ非公開'}
+                </span>
+              </div>
+              <div style="font-size:13.5px;margin-bottom:6px;"><strong>できたこと・様子：</strong>${escapeHtml(n.doneText)}</div>
+              <div style="font-size:13.5px;color:var(--brand-green);"><strong>次回までの宿題：</strong>${escapeHtml(n.homeworkText)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📢 全保護者ポータルへのお知らせ</h3>
+          <button class="btn-outline btn-sm" onclick="openAddAnnouncementModal()">＋ お知らせ投稿</button>
+        </div>
+        ${state.announcements.map(a => `
+          <div style="background:var(--bg-subtle);border-radius:var(--radius-md);padding:12px;margin-bottom:10px;">
+            <div style="font-size:11.5px;color:var(--ink-sub);">${a.date}</div>
+            <strong>${escapeHtml(a.title)}</strong>
+            <p style="font-size:13px;margin:6px 0 0;">${escapeHtml(a.body)}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== Tab 5: Settings, Leads & License ==================== */
+function renderSettingsTab() {
+  return `
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🏫 教室基本情報・キャンセル規約設定</h3>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">教室名</label>
+            <input id="set_classroomName" value="${escapeHtml(state.profile.classroomName)}" />
+          </div>
+          <div>
+            <label class="field-label">講師・代表者名</label>
+            <input id="set_teacherName" value="${escapeHtml(state.profile.teacherName)}" />
+          </div>
+          <div>
+            <label class="field-label">電話番号</label>
+            <input id="set_phone" value="${escapeHtml(state.profile.phone)}" />
+          </div>
+          <div>
+            <label class="field-label">年間目標レッスン回数</label>
+            <input type="number" id="set_annualTarget" value="${state.profile.annualTargetLessons}" />
+          </div>
+          <div class="form-full">
+            <label class="field-label">住所（領収書・明細に表示）</label>
+            <input id="set_address" value="${escapeHtml(state.profile.address)}" />
+          </div>
+          <div class="form-full">
+            <label class="field-label">振込先口座情報</label>
+            <input id="set_bankInfo" value="${escapeHtml(state.profile.bankInfo)}" />
+          </div>
+          <div>
+            <label class="field-label">振替受付締切（開始何時間前まで）</label>
+            <input type="number" id="set_cancelHours" value="${state.profile.cancelHours}" />
+          </div>
+          <div>
+            <label class="field-label">振替チケット有効日数</label>
+            <input type="number" id="set_ticketDays" value="${state.profile.ticketValidDays}" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn-primary" onclick="saveProfileSettings()">設定を保存する</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🌱 体験レッスン・入会見込み管理</h3>
+            <button class="btn-outline btn-sm" onclick="openAddLeadModal()">＋ 体験予定を追加</button>
+          </div>
+          ${state.leads.map(ld => `
+            <div style="border:1px solid var(--border-line);border-radius:var(--radius-md);padding:11px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>${escapeHtml(ld.childName)}（${escapeHtml(ld.grade)}）</strong>
+                <span class="badge badge-ochre">${ld.trialDate} ${ld.trialTime}</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--ink-sub);margin:4px 0;">${escapeHtml(ld.course)} ／ 保護者: ${escapeHtml(ld.guardianName)}</div>
+              <div style="font-size:12px;margin-bottom:8px;">${escapeHtml(ld.memo)}</div>
+              <button class="btn-primary btn-sm" onclick="promoteLeadToStudent('${ld.id}')">🎉 入会確定（本生徒へ昇格）</button>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🔐 買い切りPROライセンス・バックアップ</h3>
+          </div>
+          <p style="font-size:13px;color:var(--ink-sub);">
+            教室ID: <code>${state.classroomId}</code><br>
+            現在ステータス: <strong>${state.isPro ? '買い切りPRO版（解除済）' : '無料おためし版（生徒3名まで）'}</strong>
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn-terra btn-sm" onclick="openProModal()">🔑 ライセンスキー入力・PRO解除</button>
+            <button class="btn-outline btn-sm" onclick="exportJsonBackup()">💾 JSONバックアップ保存</button>
+            <button class="btn-outline btn-sm" onclick="resetDemoData()">初期化</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== Core Business Logic ==================== */
+function selectCalDate(ds) {
+  state.selectedDate = ds;
+  render();
+}
+
+function shiftMonth(delta) {
+  const [y, m] = state.calMonth.split("-").map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  state.calMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  render();
+}
+
+function jumpToday() {
+  const t = todayStr(0);
+  state.selectedDate = t;
+  state.calMonth = ymStr(t);
+  render();
+}
+
+function markAttendance(lessonId, status) {
+  const ls = state.lessons.find(l => l.id === lessonId);
+  if (!ls) return;
+  const prevStatus = ls.status;
+  ls.status = status;
+
+  const st = getStudent(ls.studentId);
+  if (st) {
+    if (status === "attended" && prevStatus !== "attended") {
+      st.stampCount = (st.stampCount || 0) + 1;
+      st.annualAttended = (st.annualAttended || 0) + 1;
+    }
+    if (status === "absent" && prevStatus !== "absent") {
+      st.tickets = st.tickets || [];
+      st.tickets.push({
+        id: "tk_" + Date.now(),
+        issuedDate: ls.date,
+        expiresAt: todayStr(Number(state.profile.ticketValidDays || 60)),
+        reason: `${ls.date} 欠席分`,
+        used: false
+      });
+      alert(`${st.name}さんを欠席にし、振替チケットを1枚自動発行しました。`);
+    }
+  }
+  saveState();
+  render();
+}
+
+function recordCheckInOut(lessonId) {
+  const ls = state.lessons.find(l => l.id === lessonId);
+  if (!ls) return;
+  const now = new Date();
+  const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  if (!ls.checkInTime) {
+    ls.checkInTime = hhmm;
+  } else {
+    ls.checkOutTime = hhmm;
+  }
+  saveState();
+  render();
+}
+
+function markBillingPaid(billingId) {
+  const b = state.billings.find(x => x.id === billingId);
+  if (!b) return;
+  b.payStatus = "paid";
+  b.paidDate = todayStr(0);
+  saveState();
+  render();
+}
+
+function markBillingUnpaid(billingId) {
+  const b = state.billings.find(x => x.id === billingId);
+  if (!b) return;
+  b.payStatus = "unpaid";
+  b.paidDate = "";
+  saveState();
+  render();
+}
+
+function updateBagStatus(billingId, val) {
+  const b = state.billings.find(x => x.id === billingId);
+  if (!b) return;
+  b.bagStatus = val;
+  saveState();
+  render();
+}
+
+function generateMonthlyBillings() {
+  const month = state.calMonth;
+  let added = 0;
+  for (const st of state.students) {
+    if (st.status !== "在籍中") continue;
+    const exists = state.billings.some(b => b.month === month && b.studentId === st.id);
+    if (!exists) {
+      const day = String(Math.min(28, Number(st.collectionDay || 10))).padStart(2, "0");
+      state.billings.push({
+        id: "bl_" + Date.now() + "_" + st.id,
+        month,
+        studentId: st.id,
+        dueDate: `${month}-${day}`,
+        baseAmount: st.monthlyFee,
+        extraLabel: "",
+        extraAmount: 0,
+        discountAmount: st.siblingDiscount || 0,
+        bagStatus: st.paymentMethod.includes("袋") ? "pending" : "not_needed",
+        payStatus: "unpaid",
+        paidDate: "",
+        method: st.paymentMethod
+      });
+      added++;
+    }
+  }
+  saveState();
+  render();
+  alert(added > 0 ? `${month}分の請求データを ${added}名分作成しました。` : "全員分の請求データがすでに作成済みです。");
+}
+
+function approveGuardianRequest(reqId) {
+  const req = (state.guardianRequests || []).find(r => r.id === reqId);
+  if (!req) return;
+  req.status = "approved";
+
+  if (req.lessonId) {
+    const oldLs = state.lessons.find(l => l.id === req.lessonId);
+    if (oldLs) oldLs.status = "absent";
+  }
+
+  if (req.preferredSlotId) {
+    const slot = state.openSlots.find(s => s.id === req.preferredSlotId);
+    if (slot) {
+      slot.bookedBy = req.studentId;
+      state.lessons.push({
+        id: "ls_" + Date.now(),
+        studentId: req.studentId,
+        date: slot.date,
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        type: "makeup",
+        status: "scheduled",
+        checkInTime: "",
+        checkOutTime: "",
+        memo: "保護者リクエスト承認による振替レッスン"
+      });
+    }
+  }
+  saveState();
+  render();
+  alert(`${req.studentName}さんの振替リクエストを承認し、カレンダーへ反映しました。`);
+}
+
+function rejectGuardianRequest(reqId) {
+  const req = (state.guardianRequests || []).find(r => r.id === reqId);
+  if (!req) return;
+  req.status = "rejected";
+  saveState();
+  render();
+}
+
+function issueTicketManual(studentId) {
+  const st = getStudent(studentId);
+  if (!st) return;
+  st.tickets = st.tickets || [];
+  st.tickets.push({
+    id: "tk_" + Date.now(),
+    issuedDate: todayStr(0),
+    expiresAt: todayStr(Number(state.profile.ticketValidDays || 60)),
+    reason: "講師手動付与",
+    used: false
+  });
+  saveState();
+  render();
+}
+
+function removeOpenSlot(slotId) {
+  state.openSlots = state.openSlots.filter(s => s.id !== slotId);
+  saveState();
+  render();
+}
+
+function copyLineReminder(billingId) {
+  const b = state.billings.find(x => x.id === billingId);
+  const st = getStudent(b?.studentId);
+  if (!b || !st) return;
+  const text = `${st.guardianName}様\nいつもお世話になっております。${state.profile.classroomName}です。\n${b.month}分のお月謝（集金予定日：${b.dueDate}／合計 ${formatYen(billingTotal(b))}）のご案内です。よろしくお願いいたします。`;
+  copyText(text, "LINE・メール送信用の集金案内文をコピーしました！");
+}
+
+function copyText(text, msg) {
+  navigator.clipboard?.writeText(text);
+  alert(msg || "コピーしました");
+}
+
+/* ==================== Modals ==================== */
+function openModal(html) {
+  const m = document.getElementById("modalRoot");
+  m.innerHTML = `<div class="modal-box">${html}</div>`;
+  m.classList.add("open");
+}
+
+function closeModal() {
+  const m = document.getElementById("modalRoot");
+  m.classList.remove("open");
+  m.innerHTML = "";
+}
+
+function openAddStudentModal() {
+  if (!state.isPro && state.students.length >= 3) {
+    openProModal("無料おためし版では生徒3名まで登録できます。4名以上の登録・正式領収書PDF・全データバックアップは買い切りPRO版で永久アンロックされます。");
+    return;
+  }
+  openModal(`
+    <h3 style="margin-top:0;">👤 新しい生徒を登録</h3>
+    <div class="form-grid">
+      <div><label class="field-label">生徒氏名 *</label><input id="st_name" placeholder="例：山田 花子" /></div>
+      <div><label class="field-label">学年・年齢</label><input id="st_grade" placeholder="例：小学2年生" /></div>
+      <div><label class="field-label">コース名</label><input id="st_course" placeholder="例：ピアノ個人45分" /></div>
+      <div><label class="field-label">月額月謝（円）</label><input type="number" id="st_fee" value="8000" /></div>
+      <div><label class="field-label">毎月の集金日（日）</label><input type="number" id="st_colDay" value="10" min="1" max="28" /></div>
+      <div><label class="field-label">支払い方法</label>
+        <select id="st_method">
+          <option value="月謝袋（現金）">月謝袋（現金）</option>
+          <option value="銀行振込">銀行振込</option>
+          <option value="キャッシュレス決済">キャッシュレス決済</option>
+        </select>
+      </div>
+      <div><label class="field-label">保護者氏名</label><input id="st_guardian" placeholder="例：山田 裕子" /></div>
+      <div><label class="field-label">家族グループID（兄弟は同じID）</label><input id="st_fam" value="fam_${Date.now().toString().slice(-5)}" /></div>
+      <div><label class="field-label">保護者ポータル4桁PIN</label><input id="st_pin" value="${Math.floor(1000 + Math.random()*9000)}" maxlength="4" /></div>
+      <div><label class="field-label">兄弟割引額（円）</label><input type="number" id="st_disc" value="0" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitAddStudent()">登録する</button>
+    </div>
+  `);
+}
+
+function submitAddStudent() {
+  const name = document.getElementById("st_name").value.trim();
+  if (!name) return alert("生徒氏名を入力してください");
+  const fam = document.getElementById("st_fam").value.trim() || ("fam_" + Date.now());
+  const existingSibling = state.students.find(s => s.familyGroup === fam);
+  const token = existingSibling ? existingSibling.portalToken : ("pt_" + Math.random().toString(36).slice(2, 12));
+
+  state.students.push({
+    id: "st_" + Date.now(),
+    name,
+    kana: "",
+    grade: document.getElementById("st_grade").value.trim() || "一般",
+    course: document.getElementById("st_course").value.trim() || "通常コース",
+    monthlyFee: Number(document.getElementById("st_fee").value || 0),
+    collectionDay: Number(document.getElementById("st_colDay").value || 10),
+    bagDistributeDay: 25,
+    paymentMethod: document.getElementById("st_method").value,
+    guardianName: document.getElementById("st_guardian").value.trim() || "保護者",
+    familyGroup: fam,
+    siblingDiscount: Number(document.getElementById("st_disc").value || 0),
+    portalToken: token,
+    portalPin: document.getElementById("st_pin").value.trim() || "1234",
+    stampCount: 0,
+    annualAttended: 0,
+    status: "在籍中",
+    privateMemo: "",
+    tickets: []
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function openEditStudentModal(studentId) {
+  const s = getStudent(studentId);
+  if (!s) return;
+  openModal(`
+    <h3 style="margin-top:0;">生徒情報の編集：${escapeHtml(s.name)}</h3>
+    <div class="form-grid">
+      <div><label class="field-label">生徒氏名</label><input id="ed_name" value="${escapeHtml(s.name)}" /></div>
+      <div><label class="field-label">コース</label><input id="ed_course" value="${escapeHtml(s.course)}" /></div>
+      <div><label class="field-label">月額月謝（円）</label><input type="number" id="ed_fee" value="${s.monthlyFee}" /></div>
+      <div><label class="field-label">毎月集金日（日）</label><input type="number" id="ed_col" value="${s.collectionDay}" /></div>
+      <div><label class="field-label">家族グループID</label><input id="ed_fam" value="${escapeHtml(s.familyGroup || '')}" /></div>
+      <div><label class="field-label">保護者ポータルPIN</label><input id="ed_pin" value="${escapeHtml(s.portalPin)}" maxlength="4" /></div>
+      <div class="form-full"><label class="field-label">先生用非公開カルテメモ</label><textarea id="ed_memo" rows="3">${escapeHtml(s.privateMemo || '')}</textarea></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">閉じる</button>
+      <button class="btn-primary" onclick="submitEditStudent('${s.id}')">保存する</button>
+    </div>
+  `);
+}
+
+function submitEditStudent(id) {
+  const s = getStudent(id);
+  if (!s) return;
+  s.name = document.getElementById("ed_name").value.trim() || s.name;
+  s.course = document.getElementById("ed_course").value.trim();
+  s.monthlyFee = Number(document.getElementById("ed_fee").value || 0);
+  s.collectionDay = Number(document.getElementById("ed_col").value || 10);
+  s.familyGroup = document.getElementById("ed_fam").value.trim();
+  s.portalPin = document.getElementById("ed_pin").value.trim() || "1234";
+  s.privateMemo = document.getElementById("ed_memo").value;
+  saveState();
+  closeModal();
+  render();
+}
+
+function openAddLessonModal(dateStr = state.selectedDate) {
+  openModal(`
+    <h3 style="margin-top:0;">📅 レッスン予定を追加</h3>
+    <div class="form-grid">
+      <div>
+        <label class="field-label">生徒</label>
+        <select id="ls_student">
+          ${state.students.map(s => `<option value="${s.id}">${escapeHtml(s.name)}（${escapeHtml(s.course)}）</option>`).join("")}
+        </select>
+      </div>
+      <div>
+        <label class="field-label">種別</label>
+        <select id="ls_type">
+          <option value="regular">通常レッスン</option>
+          <option value="makeup">振替レッスン</option>
+          <option value="trial">体験レッスン</option>
+        </select>
+      </div>
+      <div><label class="field-label">日付</label><input type="date" id="ls_date" value="${dateStr}" /></div>
+      <div><label class="field-label">開始時間</label><input type="time" id="ls_start" value="16:00" /></div>
+      <div><label class="field-label">終了時間</label><input type="time" id="ls_end" value="16:45" /></div>
+      <div><label class="field-label">メモ</label><input id="ls_memo" placeholder="教材や内容など" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitAddLesson()">追加する</button>
+    </div>
+  `);
+}
+
+function submitAddLesson() {
+  state.lessons.push({
+    id: "ls_" + Date.now(),
+    studentId: document.getElementById("ls_student").value,
+    date: document.getElementById("ls_date").value,
+    startTime: document.getElementById("ls_start").value,
+    endTime: document.getElementById("ls_end").value,
+    type: document.getElementById("ls_type").value,
+    status: "scheduled",
+    checkInTime: "",
+    checkOutTime: "",
+    memo: document.getElementById("ls_memo").value
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function openBulkScheduleModal() {
+  openModal(`
+    <h3 style="margin-top:0;">🗓 毎週の定期レッスン一括生成</h3>
+    <div class="form-grid">
+      <div>
+        <label class="field-label">対象生徒</label>
+        <select id="bk_student">
+          ${state.students.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div>
+        <label class="field-label">曜日</label>
+        <select id="bk_dow">
+          <option value="1">毎週 月曜日</option>
+          <option value="2">毎週 火曜日</option>
+          <option value="3">毎週 水曜日</option>
+          <option value="4">毎週 木曜日</option>
+          <option value="5">毎週 金曜日</option>
+          <option value="6">毎週 土曜日</option>
+          <option value="0">毎週 日曜日</option>
+        </select>
+      </div>
+      <div><label class="field-label">開始時間</label><input type="time" id="bk_start" value="16:00" /></div>
+      <div><label class="field-label">終了時間</label><input type="time" id="bk_end" value="16:45" /></div>
+      <div><label class="field-label">生成回数（週数）</label><input type="number" id="bk_weeks" value="4" min="1" max="24" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitBulkSchedule()">一括登録する</button>
+    </div>
+  `);
+}
+
+function submitBulkSchedule() {
+  const studentId = document.getElementById("bk_student").value;
+  const targetDow = Number(document.getElementById("bk_dow").value);
+  const startTime = document.getElementById("bk_start").value;
+  const endTime = document.getElementById("bk_end").value;
+  const weeks = Number(document.getElementById("bk_weeks").value || 4);
+
+  const d = new Date();
+  while (d.getDay() !== targetDow) d.setDate(d.getDate() + 1);
+
+  for (let i = 0; i < weeks; i++) {
+    const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    state.lessons.push({
+      id: "ls_" + Date.now() + "_" + i,
+      studentId,
+      date: ds,
+      startTime,
+      endTime,
+      type: "regular",
+      status: "scheduled",
+      checkInTime: "",
+      checkOutTime: "",
+      memo: "定期レッスン"
+    });
+    d.setDate(d.getDate() + 7);
+  }
+  saveState();
+  closeModal();
+  render();
+}
+
+function openBulkCloseModal() {
+  const ds = state.selectedDate;
+  openModal(`
+    <h3 style="margin-top:0;">☔ 一括休講＆振替チケット一斉付与</h3>
+    <p style="font-size:13.5px;color:var(--ink-sub);">選択日（<strong>${ds}</strong>）に予定されている全レッスンを休講にし、対象生徒全員へ振替チケットを自動発行します。</p>
+    <label class="field-label">休講理由（保護者ポータルにも表示されます）</label>
+    <input id="cl_reason" value="悪天候・安全確保のため臨時休講" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-terra" onclick="submitBulkClose('${ds}')">一括休講を実行する</button>
+    </div>
+  `);
+}
+
+function submitBulkClose(ds) {
+  const reason = document.getElementById("cl_reason").value.trim() || "教室都合による休講";
+  state.closedDays.push({ date: ds, reason });
+  const affected = state.lessons.filter(l => l.date === ds && l.status === "scheduled");
+  for (const ls of affected) {
+    ls.status = "absent";
+    const st = getStudent(ls.studentId);
+    if (st) {
+      st.tickets = st.tickets || [];
+      st.tickets.push({
+        id: "tk_" + Date.now() + "_" + st.id,
+        issuedDate: ds,
+        expiresAt: todayStr(Number(state.profile.ticketValidDays || 60)),
+        reason: `${ds} ${reason}`,
+        used: false
+      });
+    }
+  }
+  state.announcements.unshift({
+    id: "an_" + Date.now(),
+    date: todayStr(0),
+    title: `【休講のお知らせ】${ds}`,
+    body: `${reason}のため、${ds}のレッスンは休講となります。対象の方には振替チケットを自動付与いたしました。`
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function openAddSlotModal() {
+  openModal(`
+    <h3 style="margin-top:0;">🗓 振替用の空き枠を登録</h3>
+    <div class="form-grid">
+      <div><label class="field-label">日付</label><input type="date" id="sl_date" value="${state.selectedDate}" /></div>
+      <div><label class="field-label">開始時間</label><input type="time" id="sl_start" value="15:30" /></div>
+      <div><label class="field-label">終了時間</label><input type="time" id="sl_end" value="16:15" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitAddSlot()">公開する</button>
+    </div>
+  `);
+}
+
+function submitAddSlot() {
+  state.openSlots.push({
+    id: "slot_" + Date.now(),
+    date: document.getElementById("sl_date").value,
+    startTime: document.getElementById("sl_start").value,
+    endTime: document.getElementById("sl_end").value,
+    bookedBy: ""
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function openExtraFeeModal(billingId) {
+  const b = state.billings.find(x => x.id === billingId);
+  if (!b) return;
+  openModal(`
+    <h3 style="margin-top:0;">💴 臨時費用（教材費・発表会費等）の追加</h3>
+    <div class="form-grid">
+      <div><label class="field-label">項目名</label><input id="ex_label" value="${escapeHtml(b.extraLabel || '教材・テキスト代')}" /></div>
+      <div><label class="field-label">金額（円）</label><input type="number" id="ex_amount" value="${b.extraAmount || 1500}" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitExtraFee('${b.id}')">反映する</button>
+    </div>
+  `);
+}
+
+function submitExtraFee(id) {
+  const b = state.billings.find(x => x.id === id);
+  if (!b) return;
+  b.extraLabel = document.getElementById("ex_label").value.trim();
+  b.extraAmount = Number(document.getElementById("ex_amount").value || 0);
+  saveState();
+  closeModal();
+  render();
+}
+
+function openAddNoteModal(studentId = state.students[0]?.id) {
+  openModal(`
+    <h3 style="margin-top:0;">✏️ 指導連絡帳を作成</h3>
+    <div class="form-grid">
+      <div>
+        <label class="field-label">生徒</label>
+        <select id="nt_student">
+          ${state.students.map(s => `<option value="${s.id}" ${s.id === studentId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div><label class="field-label">日付</label><input type="date" id="nt_date" value="${todayStr(0)}" /></div>
+      <div class="form-full"><label class="field-label">今日できたこと・レッスンの様子</label><textarea id="nt_done" rows="3" placeholder="褒めポイントや進捗を記入"></textarea></div>
+      <div class="form-full"><label class="field-label">次回までの宿題・練習ポイント</label><textarea id="nt_hw" rows="2" placeholder="自宅での練習内容"></textarea></div>
+      <div class="form-full">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;">
+          <input type="checkbox" id="nt_share" checked style="width:auto;" /> 保護者専用スマホポータルに公開する
+        </label>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitAddNote()">保存して共有</button>
+    </div>
+  `);
+}
+
+function submitAddNote() {
+  state.notes.unshift({
+    id: "nt_" + Date.now(),
+    date: document.getElementById("nt_date").value,
+    studentId: document.getElementById("nt_student").value,
+    doneText: document.getElementById("nt_done").value.trim(),
+    homeworkText: document.getElementById("nt_hw").value.trim(),
+    resourceUrl: "",
+    shareWithGuardian: document.getElementById("nt_share").checked
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function openAddAnnouncementModal() {
+  openModal(`
+    <h3 style="margin-top:0;">📢 全保護者へのお知らせを投稿</h3>
+    <div style="margin-bottom:10px;"><label class="field-label">タイトル</label><input id="an_title" placeholder="例：発表会のご案内" /></div>
+    <div><label class="field-label">本文</label><textarea id="an_body" rows="4" placeholder="全保護者のスマホポータル上部に表示されます"></textarea></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitAnnouncement()">配信する</button>
+    </div>
+  `);
+}
+
+function submitAnnouncement() {
+  const title = document.getElementById("an_title").value.trim();
+  const body = document.getElementById("an_body").value.trim();
+  if (!title) return;
+  state.announcements.unshift({
+    id: "an_" + Date.now(),
+    date: todayStr(0),
+    title,
+    body
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function openAddLeadModal() {
+  openModal(`
+    <h3 style="margin-top:0;">🌱 体験レッスン見込み登録</h3>
+    <div class="form-grid">
+      <div><label class="field-label">お子さま氏名</label><input id="ld_name" /></div>
+      <div><label class="field-label">学年</label><input id="ld_grade" placeholder="例：小学1年生" /></div>
+      <div><label class="field-label">希望コース</label><input id="ld_course" placeholder="例：ピアノ個人" /></div>
+      <div><label class="field-label">保護者氏名</label><input id="ld_guardian" /></div>
+      <div><label class="field-label">体験日</label><input type="date" id="ld_date" value="${todayStr(3)}" /></div>
+      <div><label class="field-label">時間</label><input type="time" id="ld_time" value="16:00" /></div>
+      <div class="form-full"><label class="field-label">ヒアリングメモ</label><input id="ld_memo" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitAddLead()">登録する</button>
+    </div>
+  `);
+}
+
+function submitAddLead() {
+  state.leads.unshift({
+    id: "ld_" + Date.now(),
+    childName: document.getElementById("ld_name").value.trim() || "体験生徒",
+    grade: document.getElementById("ld_grade").value.trim(),
+    course: document.getElementById("ld_course").value.trim(),
+    guardianName: document.getElementById("ld_guardian").value.trim(),
+    contact: "",
+    trialDate: document.getElementById("ld_date").value,
+    trialTime: document.getElementById("ld_time").value,
+    status: "体験予約済",
+    memo: document.getElementById("ld_memo").value
+  });
+  saveState();
+  closeModal();
+  render();
+}
+
+function promoteLeadToStudent(leadId) {
+  if (!state.isPro && state.students.length >= 3) {
+    openProModal("生徒4名以上の登録には買い切りPRO版の解除が必要です。");
+    return;
+  }
+  const ld = state.leads.find(x => x.id === leadId);
+  if (!ld) return;
+  state.students.push({
+    id: "st_" + Date.now(),
+    name: ld.childName,
+    kana: "",
+    grade: ld.grade || "一般",
+    course: ld.course || "通常コース",
+    monthlyFee: 8000,
+    collectionDay: 10,
+    bagDistributeDay: 25,
+    paymentMethod: "月謝袋（現金）",
+    guardianName: ld.guardianName || "保護者",
+    familyGroup: "fam_" + Date.now(),
+    siblingDiscount: 0,
+    portalToken: "pt_" + Math.random().toString(36).slice(2, 12),
+    portalPin: String(Math.floor(1000 + Math.random() * 9000)),
+    stampCount: 0,
+    annualAttended: 0,
+    status: "在籍中",
+    privateMemo: ld.memo || "",
+    tickets: []
+  });
+  state.leads = state.leads.filter(x => x.id !== leadId);
+  saveState();
+  render();
+  alert(`${ld.childName}さんを本生徒として登録しました！`);
+}
+
+function saveProfileSettings() {
+  state.profile.classroomName = document.getElementById("set_classroomName").value.trim();
+  state.profile.teacherName = document.getElementById("set_teacherName").value.trim();
+  state.profile.phone = document.getElementById("set_phone").value.trim();
+  state.profile.annualTargetLessons = Number(document.getElementById("set_annualTarget").value || 42);
+  state.profile.address = document.getElementById("set_address").value.trim();
+  state.profile.bankInfo = document.getElementById("set_bankInfo").value.trim();
+  state.profile.cancelHours = Number(document.getElementById("set_cancelHours").value || 3);
+  state.profile.ticketValidDays = Number(document.getElementById("set_ticketDays").value || 60);
+  saveState();
+  render();
+  alert("教室設定を保存しました。");
+}
+
+function openProModal(customMsg) {
+  openModal(`
+    <h3 style="margin-top:0;">🔑 コマノート 買い切りPROライセンス解除</h3>
+    <p style="font-size:13.5px;color:var(--ink-sub);">
+      ${escapeHtml(customMsg || "月額課金なしの買い切りライセンスキーを入力すると、生徒数無制限・正式な月謝明細＆領収書PDF出力・全データJSONバックアップが永久に開放されます。")}
+    </p>
+    <div style="background:var(--bg-subtle);padding:12px;border-radius:var(--radius-md);font-size:13px;margin-bottom:12px;">
+      <strong>PRO版で開放される機能：</strong>
+      <ul style="margin:6px 0 0 18px;padding:0;">
+        <li>生徒登録数・保護者専用スマホポータル発行の<strong>完全無制限化</strong></li>
+        <li>SAMPLE透かしなしの<strong>正式版 月謝明細・領収書PDF印刷</strong></li>
+        <li>確定申告用CSV・全データJSONバックアップ保存</li>
+      </ul>
+    </div>
+    <label class="field-label">買い切りライセンスキー</label>
+    <input id="pro_key_input" placeholder="例：KN-PRO-XXXX-XXXX" value="${escapeHtml(state.licenseKey || '')}" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">閉じる</button>
+      <button class="btn-terra" onclick="submitProLicense()">ライセンスを認証する</button>
+    </div>
+  `);
+}
+
+async function submitProLicense() {
+  const key = document.getElementById("pro_key_input").value.trim().toUpperCase();
+  if (!key) return alert("ライセンスキーを入力してください");
+
+  try {
+    const res = await fetch("/api/license/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ licenseKey: key })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      return alert(data.error || "ライセンスキーの認証に失敗しました");
+    }
+    state.isPro = true;
+    state.licenseKey = data.licenseKey;
+    saveState();
+    closeModal();
+    render();
+    alert("買い切りPROライセンスが有効化されました！");
+  } catch (_) {
+    if (key.startsWith("KN-PRO-") && key.length >= 12) {
+      state.isPro = true;
+      state.licenseKey = key;
+      saveState();
+      closeModal();
+      render();
+      alert("買い切りPROライセンスが有効化されました！");
+    } else {
+      alert("ライセンスキーが無効です");
+    }
+  }
+}
+
+function printReceipt(billingId) {
+  const b = state.billings.find(x => x.id === billingId);
+  const st = getStudent(b?.studentId);
+  if (!b || !st) return;
+  const isPaid = b.payStatus === "paid";
+  const area = document.getElementById("printArea");
+  area.style.display = "block";
+  area.innerHTML = `
+    <div style="max-width:680px;margin:0 auto;border:2px solid #222;padding:28px;font-family:'Noto Sans JP',sans-serif;position:relative;">
+      ${!state.isPro ? `<div style="position:fixed;top:40%;left:20%;font-size:64px;color:rgba(196,91,59,0.18);transform:rotate(-20deg);font-weight:700;pointer-events:none;">SAMPLE（無料版）</div>` : ''}
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #222;padding-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:22px;">${isPaid ? '月謝 領収書' : '月謝 ご請求明細'}</h2>
+          <div style="font-size:13px;margin-top:4px;">対象月：${b.month} ／ 集金日：${b.dueDate}</div>
+        </div>
+        <div style="text-align:right;font-size:13px;">
+          <strong>${escapeHtml(state.profile.classroomName)}</strong><br>
+          担当：${escapeHtml(state.profile.teacherName)}<br>
+          ${escapeHtml(state.profile.address)}<br>
+          TEL：${escapeHtml(state.profile.phone)}
+        </div>
+      </div>
+
+      <div style="margin:20px 0;font-size:16px;">
+        <strong>${escapeHtml(st.guardianName)} 様</strong>（生徒：${escapeHtml(st.name)} ／ ${escapeHtml(st.course)}）
+      </div>
+
+      <div style="background:#F7F5F0;padding:14px 18px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;border:1px solid #CCC;">
+        <span>${isPaid ? '領収金額' : 'ご請求金額'}</span>
+        <span>${formatYen(billingTotal(b))}（税込）</span>
+      </div>
+
+      <table style="width:100%;border-collapse:collapse;margin-top:18px;font-size:14px;">
+        <tr><th style="border:1px solid #CCC;padding:8px;text-align:left;">項目</th><th style="border:1px solid #CCC;padding:8px;text-align:right;">金額</th></tr>
+        <tr><td style="border:1px solid #CCC;padding:8px;">基本月謝（${escapeHtml(st.course)}）</td><td style="border:1px solid #CCC;padding:8px;text-align:right;">${formatYen(b.baseAmount)}</td></tr>
+        ${b.extraAmount > 0 ? `<tr><td style="border:1px solid #CCC;padding:8px;">${escapeHtml(b.extraLabel)}</td><td style="border:1px solid #CCC;padding:8px;text-align:right;">${formatYen(b.extraAmount)}</td></tr>` : ''}
+        ${b.discountAmount > 0 ? `<tr><td style="border:1px solid #CCC;padding:8px;">兄弟割引</td><td style="border:1px solid #CCC;padding:8px;text-align:right;">-${formatYen(b.discountAmount)}</td></tr>` : ''}
+      </table>
+
+      <div style="margin-top:18px;font-size:13px;">
+        お支払い方法：${escapeHtml(b.method)}<br>
+        ${isPaid ? `領収日：${b.paidDate} 正に領収いたしました。` : `お振込先：${escapeHtml(state.profile.bankInfo)}`}
+      </div>
+    </div>
+  `;
+  window.print();
+  setTimeout(() => { area.style.display = "none"; }, 500);
+}
+
+function exportTaxCsv() {
+  if (!state.isPro) {
+    openProModal("確定申告用の年間売上CSV出力は買い切りPRO版でご利用いただけます。");
+    return;
+  }
+  const lines = ["対象月,集金日,生徒名,コース,基本月謝,臨時費用,割引,請求合計,ステータス,入金日,支払方法"];
+  for (const b of state.billings) {
+    const st = getStudent(b.studentId);
+    lines.push([
+      b.month, b.dueDate, st?.name || "", st?.course || "",
+      b.baseAmount, b.extraAmount, b.discountAmount, billingTotal(b),
+      b.payStatus === "paid" ? "入金済" : "未入金", b.paidDate || "", b.method
+    ].join(","));
+  }
+  downloadFile(`komanote_sales_${todayStr(0)}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8;");
+}
+
+function exportJsonBackup() {
+  if (!state.isPro) {
+    openProModal("全データJSONバックアップ保存は買い切りPRO版でご利用いただけます。");
+    return;
+  }
+  downloadFile(`komanote_backup_${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function resetDemoData() {
+  if (!confirm("サンプルデータに初期化しますか？")) return;
+  state = createInitialSampleState();
+  saveState();
+  render();
+}
+
+/* ==================== Guardian Portal Preview & Standalone ==================== */
+function openPortalPreviewModal(token = state.students[0]?.portalToken) {
+  const targetStudent = state.students.find(s => s.portalToken === token) || state.students[0];
+  if (!targetStudent) return;
+  const familyStudents = state.students.filter(s => s.familyGroup === targetStudent.familyGroup || s.id === targetStudent.id);
+
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="badge badge-indigo">📱 保護者専用スマホ画面プレビュー（PIN: ${escapeHtml(targetStudent.portalPin)}）</span>
+      <button class="btn-outline btn-sm" onclick="closeModal()">閉じる</button>
+    </div>
+    ${buildGuardianPortalHtml({
+      classroom: state.profile,
+      students: familyStudents,
+      lessons: state.lessons,
+      openSlots: state.openSlots.filter(s => !s.bookedBy),
+      billings: state.billings,
+      notes: state.notes.filter(n => n.shareWithGuardian),
+      announcements: state.announcements,
+      requests: state.guardianRequests || [],
+      isPreview: true
+    })}
+  `);
+}
+
+function buildGuardianPortalHtml(ctx, selectedStudentId = null) {
+  const activeSt = ctx.students.find(s => s.id === selectedStudentId) || ctx.students[0];
+  if (!activeSt) return "<p>生徒データがありません。</p>";
+
+  const myLessons = ctx.lessons
+    .filter(l => l.studentId === activeSt.id && l.date >= todayStr(0) && l.status !== "absent")
+    .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+  const myBillings = ctx.billings.filter(b => b.studentId === activeSt.id);
+  const myNotes = ctx.notes.filter(n => n.studentId === activeSt.id);
+  const validTickets = (activeSt.tickets || []).filter(t => !t.used);
+
+  const stamps = [];
+  for (let i = 1; i <= 10; i++) {
+    const filled = i <= ((activeSt.stampCount || 0) % 10 || (activeSt.stampCount > 0 ? 10 : 0));
+    stamps.push(`<div class="stamp-circle ${filled ? 'filled' : ''}">${filled ? '💮' : i}</div>`);
+  }
+
+  return `
+    <div style="background:var(--bg-paper);padding:14px;border-radius:var(--radius-lg);">
+      <div class="portal-header">
+        <div style="font-size:12px;opacity:0.85;">${escapeHtml(ctx.classroom.classroomName)}｜保護者連絡帳</div>
+        <h2 style="margin:4px 0 0;font-size:20px;">${escapeHtml(activeSt.name)} さんのマイページ</h2>
+        <div style="font-size:12.5px;opacity:0.9;margin-top:4px;">${escapeHtml(activeSt.course)}</div>
+        ${ctx.students.length > 1 ? `
+          <div style="display:flex;gap:6px;margin-top:12px;">
+            ${ctx.students.map(s => `
+              <button class="btn-sm" style="background:${s.id === activeSt.id ? '#FFFFFF' : 'rgba(255,255,255,0.18)'};color:${s.id === activeSt.id ? '#1B3B30' : '#FFFFFF'};font-weight:700;"
+                onclick="${ctx.isPreview ? `switchPreviewStudent('${s.id}')` : `switchStandaloneStudent('${s.id}')`}">
+                ${escapeHtml(s.name)}
+              </button>
+            `).join("")}
+          </div>
+        ` : ''}
+      </div>
+
+      ${ctx.announcements.length ? `
+        <div class="card" style="padding:14px;border-left:4px solid var(--brand-green);">
+          <div style="font-size:12px;font-weight:700;color:var(--brand-green);">📢 教室からのお知らせ（${ctx.announcements[0].date}）</div>
+          <div style="font-weight:700;margin-top:2px;">${escapeHtml(ctx.announcements[0].title)}</div>
+          <div style="font-size:13px;color:var(--ink-sub);margin-top:4px;">${escapeHtml(ctx.announcements[0].body)}</div>
+        </div>
+      ` : ''}
+
+      <div class="card" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>📅 今後のレッスン予定</strong>
+          <span class="badge badge-indigo">振替チケット残 ${validTickets.length}枚</span>
+        </div>
+        ${myLessons.map(l => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bg-subtle);">
+            <div>
+              <strong>${l.date}</strong> ${l.startTime}〜${l.endTime}
+              ${l.type === 'makeup' ? '<span class="badge badge-indigo">振替</span>' : ''}
+            </div>
+            <button class="btn-outline btn-sm" onclick="${ctx.isPreview ? `alert('本番URLではここから欠席・振替申請を送信できます')` : `openPortalRequestForm('${activeSt.id}', '${l.id}')`}">
+              欠席・振替連絡
+            </button>
+          </div>
+        `).join("") || `<p style="font-size:13px;color:var(--ink-muted);">直近の予定はありません。</p>`}
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <strong>💴 お月謝・集金日のご案内</strong>
+        ${myBillings.map(b => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bg-subtle);">
+            <div>
+              <div><strong>${b.month}分</strong>（集金予定日: ${b.dueDate}）</div>
+              <div style="font-size:12.5px;color:var(--ink-sub);">金額: <strong>${formatYen(billingTotal(b))}</strong>（${escapeHtml(b.method)}）</div>
+            </div>
+            <span class="badge ${b.payStatus === 'paid' ? 'badge-green' : 'badge-terra'}">
+              ${b.payStatus === 'paid' ? '領収済 💮' : '集金予定'}
+            </span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <strong>📖 レッスン連絡帳・宿題</strong>
+        ${myNotes.map(n => `
+          <div style="background:var(--bg-subtle);border-radius:var(--radius-md);padding:11px;margin-top:8px;">
+            <div style="font-size:11.5px;color:var(--ink-sub);">${n.date}</div>
+            <div style="font-size:13px;margin-top:3px;"><strong>先生より：</strong>${escapeHtml(n.doneText)}</div>
+            <div style="font-size:13px;color:var(--brand-green);margin-top:4px;"><strong>次回までの宿題：</strong>${escapeHtml(n.homeworkText)}</div>
+          </div>
+        `).join("") || `<p style="font-size:13px;color:var(--ink-muted);">まだ記録はありません。</p>`}
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>💮 出席スタンプカード</strong>
+          <span style="font-size:12px;color:var(--ink-sub);">累計 ${activeSt.stampCount || 0}回</span>
+        </div>
+        <div class="stamp-grid">${stamps.join("")}</div>
+      </div>
+    </div>
+  `;
+}
+
+function switchPreviewStudent(studentId) {
+  const targetStudent = getStudent(studentId);
+  if (!targetStudent) return;
+  const familyStudents = state.students.filter(s => s.familyGroup === targetStudent.familyGroup || s.id === targetStudent.id);
+  const m = document.getElementById("modalRoot");
+  m.innerHTML = `<div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="badge badge-indigo">📱 保護者専用スマホ画面プレビュー</span>
+      <button class="btn-outline btn-sm" onclick="closeModal()">閉じる</button>
+    </div>
+    ${buildGuardianPortalHtml({
+      classroom: state.profile,
+      students: familyStudents,
+      lessons: state.lessons,
+      openSlots: state.openSlots.filter(s => !s.bookedBy),
+      billings: state.billings,
+      notes: state.notes.filter(n => n.shareWithGuardian),
+      announcements: state.announcements,
+      requests: state.guardianRequests || [],
+      isPreview: true
+    }, studentId)}
+  </div>`;
+}
+
+/* ==================== Standalone Guardian Portal (?portal=TOKEN) ==================== */
+let portalContext = null;
+let portalPinSaved = "";
+let portalSelectedStudentId = null;
+
+function renderGuardianPortalStandalone(token) {
+  const root = document.getElementById("root");
+  if (!portalContext) {
+    root.innerHTML = `
+      <div class="portal-wrap">
+        <div class="card" style="margin-top:40px;text-align:center;padding:28px 20px;">
+          <div class="brand-mark" style="margin:0 auto 10px;background:var(--brand-green);color:#fff;">コ</div>
+          <h2 style="margin:0 0 6px;">保護者専用レッスン連絡帳</h2>
+          <p style="font-size:13px;color:var(--ink-sub);margin-bottom:18px;">教室から案内された4桁の暗証番号（PIN）を入力してください。</p>
+          <input id="portal_pin_input" type="tel" maxlength="4" placeholder="4桁の数字（例：2468）" style="text-align:center;font-size:20px;letter-spacing:0.3em;max-width:220px;margin:0 auto 14px;display:block;" />
+          <button class="btn-primary" style="width:100%;max-width:220px;" onclick="unlockGuardianPortal('${escapeHtml(token)}')">マイページを開く</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  root.innerHTML = `<div class="portal-wrap">${buildGuardianPortalHtml(portalContext, portalSelectedStudentId)}</div>`;
+}
+
+async function unlockGuardianPortal(token) {
+  const pin = document.getElementById("portal_pin_input").value.trim();
+  if (!pin) return alert("4桁のPINを入力してください");
+
+  try {
+    const res = await fetch("/api/portal/view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, pin })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      return alert(data.error || "認証できませんでした");
+    }
+    portalPinSaved = pin;
+    portalContext = { ...data, isPreview: false, token };
+    portalSelectedStudentId = data.students[0]?.id || null;
+    renderGuardianPortalStandalone(token);
+  } catch (_) {
+    alert("通信エラーが発生しました。少し時間をおいて再度お試しください。");
+  }
+}
+
+function switchStandaloneStudent(studentId) {
+  portalSelectedStudentId = studentId;
+  renderGuardianPortalStandalone(portalContext.token);
+}
+
+function openPortalRequestForm(studentId, lessonId) {
+  openModal(`
+    <h3 style="margin-top:0;">📩 欠席・振替のご連絡</h3>
+    <div style="margin-bottom:10px;">
+      <label class="field-label">振替希望の空き枠を選択</label>
+      <select id="pr_slot">
+        <option value="">先生と日程を相談したい</option>
+        ${(portalContext.openSlots || []).map(s => `<option value="${s.id}">${s.date} ${s.startTime}〜${s.endTime}</option>`).join("")}
+      </select>
+    </div>
+    <div>
+      <label class="field-label">ご連絡事項・理由</label>
+      <textarea id="pr_reason" rows="3" placeholder="例：学校行事のためお休みします"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn-outline" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="submitPortalRequest('${studentId}', '${lessonId}')">先生へ送信する</button>
+    </div>
+  `);
+}
+
+async function submitPortalRequest(studentId, lessonId) {
+  const preferredSlotId = document.getElementById("pr_slot").value;
+  const reason = document.getElementById("pr_reason").value.trim();
+  try {
+    const res = await fetch("/api/portal/request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        token: portalContext.token,
+        pin: portalPinSaved,
+        studentId,
+        lessonId,
+        type: "absence_and_makeup",
+        preferredSlotId,
+        reason
+      })
+    });
+    if (res.ok) {
+      closeModal();
+      alert("教室の先生へ欠席・振替連絡を送信しました！");
+    }
+  } catch (_) {
+    alert("送信に失敗しました");
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+</script>
+</body>
+</html>
