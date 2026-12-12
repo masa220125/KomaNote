@@ -7,13 +7,6 @@
     "directory": "./public",
     "binding": "ASSETS"
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "komanote-db",
-      "database_id": "25c9b7ec-44c1-434d-a023-9d2ad0be5c31"
-    }
-  ],
   "vars": {
     "PRO_LICENSE_PREFIX": "KN-PRO-",
     "MASTER_PRO_KEYS": "KN-PRO-2026-MASTER,KN-PRO-KOMA-8899"
